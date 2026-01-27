@@ -1,15 +1,15 @@
 import random
-
+#
 userGuesses = []
 
 numberToGuess = random.randint(1, 10)
 while True:
-    input = input('Guess a random number between 1 and 10: ')
+    userInput = input('Guess a random number between 1 and 10: ')
     
-    if not input.isdigit():
+    if not userInput.isdigit():
         print("Invalid input. Please enter a number.")
         continue
-    guess = int(input)
+    guess = int(userInput)
     userGuesses.append(guess)
 
     if guess == numberToGuess:
