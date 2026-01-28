@@ -15,23 +15,26 @@ def polygonGuessingGame():
         found = False
         selectedPolygon = input('Select a polygon by name. Available options range from 3 to 12 sides.').lower().strip()
         guess = ''
-        correctGuess = ''
+        correctGuess = None
+
         for polygon in polygons:
-            if selectedPolygon in polygon['name']:
+            if selectedPolygon == polygon['name']:
                 found = True
                 correctGuess = (polygon['sides'] - 2) * 180
         if not found:
             print('Polygon not found. Try again')
 
-        while guess != correctGuess:
-            try:
-                guess = int(input(f'Guess the total internal degrees of a {selectedPolygon}. ').lower().strip())
-                if guess != correctGuess:
-                    print('Incorrect.')
-            except: 
-                print('Error. Try again.')
-
-        print('Yay. You are correct')
-        break
+        if found:
+            while guess != correctGuess:
+                try:
+                    guess = int(input(f'Guess the total internal degrees of a {selectedPolygon}. ').lower().strip())
+                    if guess != correctGuess:
+                        print('Incorrect.')
+                except: 
+                    print('Error. Try again.')
+            if guess == correctGuess:
+                print('Yay. You are correct')
+                break
+        
 
 polygonGuessingGame()
