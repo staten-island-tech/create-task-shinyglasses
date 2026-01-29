@@ -10,7 +10,8 @@ polygons = [
     {"name": "hendecagon", "sides": 11},
     {"name": "dodecagon", "sides": 12}
 ]
-def polygonGuessingGame():
+
+def askQuestions(totalChances):
     while True:
         found = False
         selectedPolygon = input('Select a polygon by name. Available options range from 3 to 12 sides.').lower().strip()
@@ -23,18 +24,35 @@ def polygonGuessingGame():
                 correctGuess = (polygon['sides'] - 2) * 180
         if not found:
             print('Polygon not found. Try again')
-
+        chances = 0
         if found:
             while guess != correctGuess:
+                chances += 1
+                outOfChances = False
+                if totalChances < chances:
+                    print("You have run out of chances")
+                    outOfChances = True
+                    break
                 try:
                     guess = int(input(f'Guess the total internal degrees of a {selectedPolygon}. ').lower().strip())
                     if guess != correctGuess:
                         print('Incorrect.')
                 except: 
                     print('Error. Try again.')
+            if outOfChances:
+                break
             if guess == correctGuess:
                 print('Yay. You are correct')
                 break
-        
 
-polygonGuessingGame()
+def game():
+    validChances = False
+    while not validChances:
+        chances = input('How many chances do you want?').strip()
+        if chances.isdigit():
+            intChances = int(chances)
+            validChances = True
+
+    askQuestions(intChances)
+
+game()
